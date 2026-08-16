@@ -1,0 +1,4 @@
+Random_forest_regressor.pkl
+__pycache__/
+*.pyc
+.env

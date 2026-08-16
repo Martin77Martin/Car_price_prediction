@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Predict used car prices instantly with AI-powered machine learning models. Get accurate valuations for any car using Gradient Boosting and Random Forest Regressors." />
+  <title>Car Price Predictor — AI-Powered Valuation</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ===================== BACKGROUND EFFECTS ===================== -->
+  <div class="bg-effects">
+    <div class="bg-orb bg-orb--cyan"></div>
+    <div class="bg-orb bg-orb--purple"></div>
+    <div class="bg-orb bg-orb--magenta"></div>
+  </div>
+  <div class="bg-grid"></div>
+
+  <!-- ===================== MAIN CONTAINER ===================== -->
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header__icon">🚗</div>
+      <h1 class="header__title">Car Price Predictor</h1>
+      <p class="header__subtitle">
+        AI-powered valuation using advanced machine learning models.
+        Get an instant, accurate price estimate.
+      </p>
+    </header>
+
+    <!-- STEP INDICATOR -->
+    <div class="step-indicator" id="stepIndicator">
+      <div class="step-dot-wrapper">
+        <div class="step-dot active" data-step="1">1
+          <span class="step-label">Vehicle</span>
+        </div>
+      </div>
+      <div class="step-line" id="stepLine1"></div>
+      <div class="step-dot-wrapper">
+        <div class="step-dot" data-step="2">2
+          <span class="step-label">Specs</span>
+        </div>
+      </div>
+      <div class="step-line" id="stepLine2"></div>
+      <div class="step-dot-wrapper">
+        <div class="step-dot" data-step="3">3
+          <span class="step-label">Predict</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="glass-card">
+
+      <!-- ========== STEP 1: Vehicle Info ========== -->
+      <div class="form-step active" id="step1">
+        <h2 class="form-step__title">🏷️ Vehicle Information</h2>
+        <p class="form-step__desc">Select the brand, model, and basic details of the car.</p>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="brand">
+              <span class="form-label__icon">🏭</span> Brand
+            </label>
+            <select class="form-select" id="brand" required>
+              <option value="">Select brand…</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="car_name">
+              <span class="form-label__icon">🚘</span> Car Name
+            </label>
+            <select class="form-select" id="car_name" required>
+              <option value="">Select car…</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="model">
+              <span class="form-label__icon">📋</span> Model
+            </label>
+            <select class="form-select" id="model" required>
+              <option value="">Select model…</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="vehicle_age">
+              <span class="form-label__icon">📅</span> Vehicle Age (years)
+            </label>
+            <input class="form-input" type="number" id="vehicle_age" placeholder="e.g. 5" required />
+            <span class="range-hint" id="vehicle_age_hint"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="seller_type">
+              <span class="form-label__icon">🏪</span> Seller Type
+            </label>
+            <select class="form-select" id="seller_type" required>
+              <option value="">Select seller…</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="fuel_type">
+              <span class="form-label__icon">⛽</span> Fuel Type
+            </label>
+            <select class="form-select" id="fuel_type" required>
+              <option value="">Select fuel…</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <div></div>
+          <button class="btn btn--primary" id="btnNext1" type="button">
+            Next →
+          </button>
+        </div>
+      </div>
+
+      <!-- ========== STEP 2: Specifications ========== -->
+      <div class="form-step" id="step2">
+        <h2 class="form-step__title">⚙️ Technical Specifications</h2>
+        <p class="form-step__desc">Enter performance and mileage details.</p>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="km_driven">
+              <span class="form-label__icon">🛣️</span> Kilometers Driven
+            </label>
+            <input class="form-input" type="number" id="km_driven" placeholder="e.g. 50000" required />
+            <span class="range-hint" id="km_driven_hint"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="transmission_type">
+              <span class="form-label__icon">🔧</span> Transmission
+            </label>
+            <select class="form-select" id="transmission_type" required>
+              <option value="">Select…</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="mileage">
+              <span class="form-label__icon">📊</span> Mileage (km/l)
+            </label>
+            <input class="form-input" type="number" id="mileage" step="0.1" placeholder="e.g. 19.5" required />
+            <span class="range-hint" id="mileage_hint"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="engine">
+              <span class="form-label__icon">🔩</span> Engine (cc)
+            </label>
+            <input class="form-input" type="number" id="engine" placeholder="e.g. 1197" required />
+            <span class="range-hint" id="engine_hint"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="max_power">
+              <span class="form-label__icon">⚡</span> Max Power (bhp)
+            </label>
+            <input class="form-input" type="number" id="max_power" step="0.1" placeholder="e.g. 82.0" required />
+            <span class="range-hint" id="max_power_hint"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="seats">
+              <span class="form-label__icon">💺</span> Seats
+            </label>
+            <select class="form-select" id="seats" required>
+              <option value="">Select…</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn--secondary" id="btnBack2" type="button">
+            ← Back
+          </button>
+          <button class="btn btn--primary" id="btnNext2" type="button">
+            Next →
+          </button>
+        </div>
+      </div>
+
+      <!-- ========== STEP 3: Model & Predict ========== -->
+      <div class="form-step" id="step3">
+        <h2 class="form-step__title">🤖 Choose AI Model & Predict</h2>
+        <p class="form-step__desc">Select the regression model and get your price prediction.</p>
+
+        <div class="model-selector">
+          <div class="model-card selected" data-model="Gradient Boosting Regressor" id="modelCardGBR">
+            <span class="model-card__check" id="checkGBR">✓</span>
+            <span class="model-card__icon">🚀</span>
+            <div class="model-card__name">Gradient Boosting</div>
+            <div class="model-card__desc">High accuracy, sequential learning</div>
+          </div>
+          <div class="model-card" data-model="Random Forest Regressor" id="modelCardRF">
+            <span class="model-card__check" id="checkRF"></span>
+            <span class="model-card__icon">🌲</span>
+            <div class="model-card__name">Random Forest</div>
+            <div class="model-card__desc">Ensemble averaging, robust results</div>
+          </div>
+        </div>
+
+        <button class="btn btn--predict" id="btnPredict" type="button">
+          🔮 Predict Price
+        </button>
+
+        <div class="btn-row" style="margin-top: var(--space-lg);">
+          <button class="btn btn--secondary" id="btnBack3" type="button">
+            ← Back
+          </button>
+          <div></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RESULT CARD -->
+    <div class="result-container" id="resultContainer">
+      <div class="result-card">
+        <div class="result-card__glow"></div>
+        <p class="result-card__label">Estimated Selling Price</p>
+        <h2 class="result-card__price" id="resultPrice">₹0</h2>
+        <span class="result-card__model" id="resultModel">
+          🤖 <span id="resultModelName">—</span>
+        </span>
+        <div class="result-card__divider"></div>
+        <div class="result-card__details">
+          <div class="result-detail">
+            <div class="result-detail__label">Car</div>
+            <div class="result-detail__value" id="resultCar">—</div>
+          </div>
+          <div class="result-detail">
+            <div class="result-detail__label">Year</div>
+            <div class="result-detail__value" id="resultYear">—</div>
+          </div>
+          <div class="result-detail">
+            <div class="result-detail__label">KM Driven</div>
+            <div class="result-detail__value" id="resultKm">—</div>
+          </div>
+          <div class="result-detail">
+            <div class="result-detail__label">Fuel</div>
+            <div class="result-detail__value" id="resultFuel">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>Powered by <span class="footer__brand">Machine Learning</span> · Built with ❤️</p>
+    </footer>
+
+  </div>
+
+  <!-- ===================== LOADING SPINNER ===================== -->
+  <div class="spinner-overlay" id="spinnerOverlay">
+    <div class="spinner"></div>
+    <p class="spinner-text">Analyzing vehicle data…</p>
+  </div>
+
+  <!-- ===================== TOAST ===================== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
